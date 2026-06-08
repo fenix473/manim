@@ -1,0 +1,9 @@
+# This file is used internally by FFMPEG.
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/3977891868_3987783046_223132457.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_4247107814_143493859.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_2508306880_599663629.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_2087786038_131377041.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_1408370633_2759495092.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_1900161203_3831905196.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_2520243744_2759495092.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/SetOperators/2852726489_667144672_2580767269.mp4'
