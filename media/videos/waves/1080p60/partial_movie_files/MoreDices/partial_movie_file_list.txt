@@ -1,0 +1,4 @@
+# This file is used internally by FFMPEG.
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/MoreDices/3977891868_3066683825_3542394267.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/MoreDices/2852726489_82835654_2503272185.mp4'
+file 'file:/Users/liberofavi/Documents/manim/media/videos/waves/1080p60/partial_movie_files/MoreDices/2852726489_4247107814_2129208286.mp4'

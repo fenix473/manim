@@ -1,4 +1,22 @@
 from manim import *
+import random
+
+# def make_die(value, side=1):
+#     face = Square(side_length=side, stroke_color=WHITE)
+#     patterns = {
+#         1: [ORIGIN],
+#         2: [0.25 * UL, 0.25 * DR],
+#         3: [0.25 * UL, ORIGIN, 0.25 * DR],
+#         4: [0.25 * UL, 0.25 * UR, 0.25 * DL, 0.25 * DR],
+#         5: [0.25 * UL, 0.25 * UR, ORIGIN, 0.25 * DL, 0.25 * DR],
+#         6: [0.25 * UL, 0.25 * UR, 0.25 * LEFT, 0.25 * RIGHT, 0.25 * DL, 0.25 * DR],
+#     }
+#     pips = VGroup(*[
+#         Dot(radius=0.08, color=WHITE).move_to(face.get_center() + offset * side)
+#         for offset in patterns[value]
+#     ])
+#     return VGroup(face, pips)
+
 
 class Scene1(Scene):
     def construct(self):
@@ -281,5 +299,50 @@ class SetOperators(Scene):
         self.play(FadeIn(outside), Write(difference), run_time=3)
         self.wait()
 
+class MoreDices(Scene):
+    def construct(self):
         
+        pip_patterns = {
+            1: [ORIGIN],
+            2: [0.25 * UL, 0.25 * DR],
+            3: [0.25 * UL, ORIGIN, 0.25 * DR],
+            4: [0.25 * UL, 0.25 * UR, 0.25 * DL, 0.25 * DR],
+            5: [0.25 * UL, 0.25 * UR, ORIGIN, 0.25 * DL, 0.25 * DR],
+            6: [0.25 * UL, 0.25 * UR, 0.25 * LEFT, 0.25 * RIGHT, 0.25 * DL, 0.25 * DR],
+        }
 
+        def make_pips(value, side=1.5, center=ORIGIN):
+            return VGroup(*[
+                Dot(radius=0.08, color=WHITE).move_to(center + offset * side)
+                for offset in pip_patterns[value]
+            ])
+
+        result = random.randint(1, 6)
+        start = UR * 3
+        target = LEFT * 2 + DOWN * 0.5
+
+        face = Square(side_length=1.5, stroke_color=WHITE).move_to(start)
+        pips = make_pips(random.randint(1, 6), side=1.5, center=start)
+        die = VGroup(face, pips)
+        self.add(die)
+
+        roll_values = [random.randint(1, 6) for _ in range(4)] + [result]
+        face_changes = []
+
+        for value in roll_values:
+            new_pips = make_pips(value, side=1.5, center=face.get_center())
+            face_changes.append(ReplacementTransform(pips, new_pips, run_time=0.3))
+            die.remove(pips)
+            die.add(new_pips)
+            pips = new_pips
+
+        self.play(
+            die.animate.move_to(target).rotate(4 * PI, about_point=die.get_center()),
+            Succession(*face_changes),
+            run_time=3,
+            rate_func=rate_functions.ease_out_cubic,
+        )
+
+        result_text = Text(f"Result: {result}", font_size=56, color=GOLD_A).next_to(die, UP)
+        self.play(FadeIn(result_text, shift=UP), run_time=1.5)
+        self.wait(2)
